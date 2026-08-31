@@ -564,3 +564,19 @@ a.uro-area:hover .uro-area__go{transform:translateX(4px);}
 .uro-docs__intro{max-width:52ch;margin-bottom:clamp(2rem,4vw,3rem);}
 @media(min-width:760px){.uro-pillars__grid--4{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:1080px){.uro-pillars__grid--4{grid-template-columns:repeat(4,1fr);gap:2rem;}}
+
+/* ---------------------------------------------------------- 404 */
+.uro-404{background:var(--navy-d);color:#fff;text-align:center;position:relative;overflow:hidden;
+  padding-block:clamp(90px,16vh,150px);}
+.uro-404::after{content:"";position:absolute;bottom:0;right:0;width:50%;height:60%;pointer-events:none;
+  background:radial-gradient(120% 120% at 100% 100%,rgba(186,96,51,.18) 0%,rgba(186,96,51,0) 70%);}
+.uro-404 > .uro-container{position:relative;z-index:1;}
+.uro-404__num{font-size:clamp(6rem,20vw,13rem);font-weight:900;line-height:.85;letter-spacing:-.05em;
+  color:rgba(255,255,255,.07);margin-bottom:-.02em;user-select:none;}
+.uro-404 h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.02em;line-height:1.06;
+  color:#fff;margin:.6rem 0 .9rem;}
+.uro-404 h1 span{color:var(--copper-l);}
+.uro-404__txt{color:rgba(255,255,255,.72);font-size:1.06rem;max-width:52ch;margin:0 auto 2rem;}
+.uro-404__cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.uro-404__links{margin-top:2.2rem;font-size:.92rem;color:rgba(255,255,255,.55);}
+.uro-404__links a{color:var(--copper-l);text-decoration:underline;text-underline-offset:3px;}
