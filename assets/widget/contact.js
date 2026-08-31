@@ -56,6 +56,7 @@
           var code = res && res.data && res.data.msg;
           if (code === 'espere') { msg = 'Recebemos seu envio há pouco. Aguarde alguns instantes.'; }
           else if (code === 'consent') { msg = 'É necessário aceitar a política de privacidade.'; }
+          else if (code === 'captcha') { msg = 'Falha na verificação de segurança. Recarregue a página e tente novamente.'; }
           showErr(msg);
           if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
         }
