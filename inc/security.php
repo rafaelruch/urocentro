@@ -98,6 +98,23 @@ add_action( 'login_init', function () {
     exit;
 } );
 
+// O núcleo do WordPress redireciona /login, /admin e /dashboard para a URL de
+// login (wp_redirect_admin_locations). Com o login escondido, esses atalhos
+// ENTREGARIAM o endereço secreto — então são desligados: viram 404.
+remove_action( 'template_redirect', 'wp_redirect_admin_locations', 1000 );
+
+// Mesmo problema em /wp-admin: deslogado, o WordPress mandaria para a URL de
+// login e revelaria o endereço. Manda para a home. (admin-ajax e admin-post
+// seguem abertos — os formulários do site dependem deles.)
+add_action( 'init', function () {
+    if ( ! uro_login_slug() || is_user_logged_in() ) { return; }
+    $caminho = trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+    if ( 0 !== strpos( $caminho, 'wp-admin' ) ) { return; }
+    if ( preg_match( '#^wp-admin/(admin-ajax|admin-post)\.php$#', $caminho ) ) { return; }
+    wp_safe_redirect( home_url( '/' ), 302 );
+    exit;
+}, 1 );
+
 // Os links gerados pelo WordPress apontam para a URL nova.
 add_filter( 'site_url', 'uro_login_url_filtro', 10, 4 );
 add_filter( 'network_site_url', 'uro_login_url_filtro', 10, 3 );

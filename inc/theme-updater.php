@@ -86,10 +86,14 @@ add_filter( 'upgrader_source_selection', function ( $source, $remote_source, $up
 	return $source;
 }, 10, 4 );
 
-/** "Verificar novamente" (force-check) busca o release na hora. */
-add_action( 'load-update-core.php', function () {
-	if ( ! empty( $_GET['force-check'] ) ) delete_transient( 'uro_update_release' );
-} );
+/**
+ * "Verificar novamente" (force-check) busca o release na hora.
+ * Vale em QUALQUER tela do painel (antes só valia em update-core.php, então
+ * um force-check feito de outro lugar continuava lendo o cache de 6h).
+ */
+add_action( 'admin_init', function () {
+	if ( ! empty( $_GET['force-check'] ) ) { delete_transient( 'uro_update_release' ); }
+}, 1 );
 
 /** Limpa o cache após concluir uma atualização. */
 add_action( 'upgrader_process_complete', function () {
