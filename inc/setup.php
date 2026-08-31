@@ -83,7 +83,7 @@ function uro_setup_pages() {
         // Cartões de áreas
         'home_cards' => array(
             array( 'icone' => 'heart-pulse', 'titulo' => 'Saúde do Homem', 'texto' => 'Performance, vitalidade e longevidade — disfunção erétil, reposição hormonal e check-up com discrição.' ),
-            array( 'icone' => 'activity',    'titulo' => 'Saúde da Mulher', 'texto' => 'Incontinência urinária e bexiga hiperativa — de volta à liberdade de viver sem preocupação, sem cirurgia agressiva.' ),
+            array( 'icone' => 'sparkles',    'titulo' => 'Saúde Íntima', 'texto' => 'Prótese peniana, harmonização e doença de Peyronie — procedimentos delicados, conduzidos por urologista e com sigilo total.' ),
             array( 'icone' => 'settings',    'titulo' => 'Cirurgia & Robótica', 'texto' => 'Precisão de referência em próstata, rim, bexiga e cálculos — e a cirurgia corretiva que só o especialista resolve.' ),
         ),
         // Tratamentos em destaque
