@@ -28,4 +28,5 @@ require_once get_theme_file_path( '/inc/theme-updater.php' ); // Auto-update via
 require URO_DIR . '/inc/enqueue.php';       // Vite / assets
 require URO_DIR . '/inc/perf.php';          // Limpezas de performance
 require URO_DIR . '/inc/seed-conteudo.php';
+require URO_DIR . '/inc/migracoes.php';  // Correções de conteúdo (uma vez por ambiente)
 require URO_DIR . '/inc/setup.php';         // Criação automática das páginas
