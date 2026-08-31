@@ -84,6 +84,8 @@
         fd.append('consentimento', '1');
         fd.append('origem', window.location.href);
         fd.append('uro_website', (form.uro_website && form.uro_website.value) || '');
+        var tok = form.querySelector('[name="cf-turnstile-response"]');
+        fd.append('cf-turnstile-response', tok ? tok.value : '');
         if (navigator.sendBeacon) {
           navigator.sendBeacon(cfg.ajax, fd);
         } else {

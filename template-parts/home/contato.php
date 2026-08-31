@@ -73,6 +73,7 @@ $priv   = home_url( '/politica-de-privacidade/' );
             <a href="<?php echo esc_url( $priv ); ?>" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
         </label>
       </div>
+      <?php if ( function_exists( 'uro_turnstile_campo' ) ) { echo uro_turnstile_campo(); } ?>
       <button class="uro-btn uro-btn--navy" type="submit" style="width:100%;" data-uro-magnetic><?php echo esc_html( uro_field( 'ct_btn', 'Solicitar avaliação' ) ); ?></button>
       <p class="uro-form__legal"><?php echo esc_html( uro_field( 'ct_legal', 'Seus dados são tratados com sigilo, conforme a LGPD. Conteúdo informativo; não substitui consulta médica.' ) ); ?></p>
 

@@ -22,6 +22,7 @@ require URO_DIR . '/inc/options.php';       // Configurações do site (ACF Opti
 require URO_DIR . '/inc/whatsapp.php';      // Botão de WhatsApp flutuante
 require URO_DIR . '/inc/tracking.php';      // Meta Pixel + Google tag
 require URO_DIR . '/inc/uazapi.php';        // Notificação de leads no grupo do WhatsApp
+require URO_DIR . '/inc/security.php';      // Endurecimento + captcha + login próprio
 require URO_DIR . '/inc/contact.php';       // Formulário de contato via AJAX (obrigado inline)
 require_once get_theme_file_path( '/inc/theme-updater.php' ); // Auto-update via GitHub Releases
 require URO_DIR . '/inc/enqueue.php';       // Vite / assets

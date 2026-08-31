@@ -89,6 +89,13 @@ add_action( 'acf/init', function () {
             array( 'key' => 'field_uro_opt_tab_grp', 'label' => 'Leads no grupo (WhatsApp)', 'type' => 'tab' ),
             array( 'key' => 'field_uro_opt_wa_group', 'name' => 'uro_opt_wa_group', 'label' => 'ID do grupo (JID @g.us)', 'type' => 'text', 'instructions' => esc_html( 'Grupo de destino dos leads. Padrão: RUCH 🤑 LEADS UROCENTRO (120363411667604865@g.us).' ) ),
             array( 'key' => 'field_uro_opt_wa_token', 'name' => 'uro_opt_wa_token', 'label' => 'Token da instância Uazapi (segredo)', 'type' => 'text', 'instructions' => esc_html( 'Credencial de envio. Em produção, prefira a constante URO_UAZAPI_TOKEN no wp-config.php. Nunca versionar no git.' ) ),
+
+            // ---- Segurança ----
+            array( 'key' => 'field_uro_opt_tab_seg', 'label' => 'Segurança', 'type' => 'tab' ),
+            array( 'key' => 'field_uro_opt_login_slug', 'name' => 'uro_opt_login_slug', 'label' => 'Endereço do login', 'type' => 'text', 'instructions' => esc_html( 'O painel passa a ser acessado por /este-endereco/ em vez de /wp-login.php. Deixe vazio para voltar ao padrão do WordPress. ANOTE ESTE ENDEREÇO.' ) ),
+            array( 'key' => 'field_uro_opt_turnstile_site', 'name' => 'uro_opt_turnstile_site', 'label' => 'Cloudflare Turnstile — Site Key', 'type' => 'text', 'instructions' => esc_html( 'Chave pública (aparece no site). Crie em dash.cloudflare.com > Turnstile.' ) ),
+            array( 'key' => 'field_uro_opt_turnstile_secret', 'name' => 'uro_opt_turnstile_secret', 'label' => 'Cloudflare Turnstile — Secret Key', 'type' => 'text', 'instructions' => esc_html( 'Chave secreta (só no servidor). O captcha só liga quando as DUAS chaves estiverem preenchidas.' ) ),
+
         ),
         'menu_order'            => 0,
         'position'              => 'normal',
@@ -115,6 +122,7 @@ function uro_seed_options() {
         'whatsapp_titulo'  => 'Fale com a Uro Centro',
         'whatsapp_texto'   => 'Preencha rapidamente e continue a conversa no WhatsApp, com discrição.',
         'whatsapp_botao'   => 'Continuar no WhatsApp',
+        'login_slug'       => 'acesso-seguro',
         'meta_pixel'       => '3976832435900884',
         'google_tag'       => 'AW-11041343196',
     );

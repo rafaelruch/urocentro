@@ -2,7 +2,7 @@
 /** Cria automaticamente páginas, serviços e o menu, com o conteúdo do DNA já preenchido. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'URO_SETUP_VERSION', '8' );
+define( 'URO_SETUP_VERSION', '9' );
 
 add_action( 'admin_init', 'uro_run_setup' );
 add_action( 'after_switch_theme', 'uro_run_setup' );

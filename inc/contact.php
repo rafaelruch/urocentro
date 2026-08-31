@@ -16,6 +16,10 @@ function uro_contact_handle() {
         wp_send_json_error( array( 'msg' => 'nonce' ), 403 );
     }
     if ( ! empty( $_POST['uro_website'] ) ) { wp_send_json_success(); } // honeypot
+    // Captcha (Cloudflare Turnstile) — só valida se estiver configurado.
+    if ( function_exists( 'uro_turnstile_ok' ) && ! uro_turnstile_ok() ) {
+        wp_send_json_error( array( 'msg' => 'captcha' ), 400 );
+    }
     if ( empty( $_POST['consentimento'] ) ) { wp_send_json_error( array( 'msg' => 'consent' ), 400 ); }
 
     $nome    = sanitize_text_field( wp_unslash( $_POST['nome'] ?? '' ) );

@@ -75,6 +75,7 @@ add_action( 'wp_footer', function () {
     }
     echo '        </select></div>';
     echo '        <label class="uro-wa__consent"><input type="checkbox" name="consentimento" value="1" required><span>Autorizo o contato e o tratamento dos meus dados conforme a <a href="' . esc_url( $priv ) . '" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>';
+    if ( function_exists( 'uro_turnstile_campo' ) ) { echo '        ' . uro_turnstile_campo(); }
     echo '        <button class="uro-wa__submit" type="submit">' . $wa_svg . '<span>' . esc_html( $botao ) . '</span></button>';
     echo '        <p class="uro-wa__legal">Seus dados são tratados com sigilo, conforme a LGPD. Conteúdo informativo; não substitui consulta médica.</p>';
     echo '      </form>';
@@ -101,6 +102,10 @@ function uro_wa_handle_lead() {
     }
     // Honeypot: responde ok silenciosamente sem gravar.
     if ( ! empty( $_POST['uro_website'] ) ) { wp_send_json_success(); }
+    // Captcha (Cloudflare Turnstile) — só valida se estiver configurado.
+    if ( function_exists( 'uro_turnstile_ok' ) && ! uro_turnstile_ok() ) {
+        wp_send_json_error( array( 'msg' => 'captcha' ), 400 );
+    }
     // Consentimento LGPD obrigatório.
     if ( empty( $_POST['consentimento'] ) ) { wp_send_json_error( array( 'msg' => 'consent' ), 400 ); }
 
