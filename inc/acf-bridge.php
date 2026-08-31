@@ -130,6 +130,12 @@ function uro_acf_field( array $f, $prefix, $is_sub = false ) {
             $af['library']       = 'all';
             break;
 
+        case 'file':
+            $af['type']          = 'file';
+            $af['return_format'] = 'id'; // o tema resolve a URL pelo ID
+            $af['library']       = 'all';
+            break;
+
         case 'select':
             $af['type']    = 'select';
             $af['choices'] = $f['options'] ?? array();

@@ -1,20 +1,18 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-// Slides do hero. Usa galeria ACF "hero_slides" se existir; senão, fallback.
+// Vídeo de fundo (quando preenchido, substitui os slides de imagem).
+$hero_mp4    = uro_file_url( 'hero_video' );
+$hero_webm   = uro_file_url( 'hero_video_webm' );
+$hero_poster = uro_img( 'hero_video_poster', array() );
+$tem_video   = ( $hero_mp4 || $hero_webm );
+
+// Slides de imagem: repeater "hero_slides" > fallback provisório.
 $slides = array();
-if ( function_exists( 'get_field' ) ) {
-  $g = get_field( 'hero_slides', get_the_ID() );
-  if ( is_array( $g ) ) {
-    foreach ( $g as $im ) {
-      if ( ! empty( $im['url'] ) ) {
-        $slides[] = array(
-          'url'    => $im['url'],
-          'alt'    => $im['alt'] ?: 'Uro Centro',
-          'width'  => $im['width'] ?? 2000,
-          'height' => $im['height'] ?? 1333,
-        );
-      }
-    }
+foreach ( uro_rows( 'hero_slides' ) as $row ) {
+  $img = uro_img_from_id( $row['img'] ?? 0, array() );
+  if ( ! empty( $img['url'] ) ) {
+    if ( ! empty( $row['alt'] ) ) { $img['alt'] = $row['alt']; }
+    $slides[] = $img;
   }
 }
 if ( empty( $slides ) ) {
@@ -28,14 +26,24 @@ if ( empty( $slides ) ) {
 <section class="uro-hero" id="topo">
   <div class="uro-hero__media">
     <div class="uro-hero__slides" data-uro-slides>
-      <?php foreach ( $slides as $idx => $s ) :
-        $active  = 0 === $idx ? ' is-active' : '';
-        $loading = 0 === $idx ? 'eager' : 'lazy';
-      ?>
-        <div class="uro-hero__slide<?php echo $active; ?>">
-          <?php echo uro_img_tag( $s, 'uro-hero__img', $loading ); ?>
+      <?php if ( $tem_video ) : ?>
+        <div class="uro-hero__slide is-active">
+          <video class="uro-hero__img" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+            <?php if ( ! empty( $hero_poster['url'] ) ) : ?>poster="<?php echo esc_url( $hero_poster['url'] ); ?>"<?php endif; ?>>
+            <?php if ( $hero_webm ) : ?><source src="<?php echo esc_url( $hero_webm ); ?>" type="video/webm"><?php endif; ?>
+            <?php if ( $hero_mp4 ) : ?><source src="<?php echo esc_url( $hero_mp4 ); ?>" type="video/mp4"><?php endif; ?>
+          </video>
         </div>
-      <?php endforeach; ?>
+      <?php else : ?>
+        <?php foreach ( $slides as $idx => $s ) :
+          $active  = 0 === $idx ? ' is-active' : '';
+          $loading = 0 === $idx ? 'eager' : 'lazy';
+        ?>
+          <div class="uro-hero__slide<?php echo $active; ?>">
+            <?php echo uro_img_tag( $s, 'uro-hero__img', $loading ); ?>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </div>
     <div class="uro-hero__overlay" aria-hidden="true"></div>
   </div>
@@ -54,3 +62,9 @@ if ( empty( $slides ) ) {
     </div>
   </div>
 </section>
+<?php if ( $tem_video ) : ?>
+<script>
+(function(){var v=document.querySelector('.uro-hero video');if(!v){return;}
+try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}}catch(e){}})();
+</script>
+<?php endif; ?>

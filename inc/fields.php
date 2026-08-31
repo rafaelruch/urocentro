@@ -72,6 +72,15 @@ function uro_img( $key, array $defaults, $post_id = null ) {
     return $defaults;
 }
 
+/** URL de um arquivo (campo 'file' guarda o ID do anexo). */
+function uro_file_url( $key, $default = '', $post_id = null ) {
+    $id = uro_field( $key, 0, $post_id );
+    if ( is_array( $id ) ) { $id = $id['ID'] ?? ( $id['id'] ?? 0 ); }
+    $id  = (int) $id;
+    $url = $id ? wp_get_attachment_url( $id ) : '';
+    return $url ?: $default;
+}
+
 /** Imagem a partir de um ID já conhecido (usado dentro de repeaters). */
 function uro_img_from_id( $id, array $defaults = array() ) {
     $id = (int) $id;
