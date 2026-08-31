@@ -3,7 +3,6 @@
 $stats = uro_rows( 'home_stats', array(
   array( 'numero' => '2',        'legenda' => 'especialistas titulados (RQE)' ),
   array( 'numero' => 'Robótica', 'legenda' => 'cirurgia de referência' ),
-  array( 'numero' => '100%',     'legenda' => 'atendimento particular' ),
   array( 'numero' => 'Sigilo',   'legenda' => 'discrição em cada etapa' ),
 ) );
 ?>

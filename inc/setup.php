@@ -80,7 +80,6 @@ function uro_setup_pages() {
         'hero_cta'     => 'Agendar avaliação',
         'hero_t1_n'    => 'Robótica', 'hero_t1_l' => 'cirurgia de referência',
         'hero_t2_n'    => '2',        'hero_t2_l' => 'especialistas titulados',
-        'hero_t3_n'    => '100%',     'hero_t3_l' => 'atendimento particular',
         // Cartões de áreas
         'home_cards' => array(
             array( 'icone' => 'heart-pulse', 'titulo' => 'Saúde do Homem', 'texto' => 'Performance, vitalidade e longevidade — disfunção erétil, reposição hormonal e check-up com discrição.' ),
@@ -101,13 +100,12 @@ function uro_setup_pages() {
         'home_pilares' => array(
             array( 'icone' => 'award', 'titulo' => 'Autoridade médica',  'texto' => 'Especialização real, cirurgia robótica, RQE e atualização constante. A medicina vem antes de tudo.' ),
             array( 'icone' => 'lock',  'titulo' => 'Discrição absoluta', 'texto' => 'Questões íntimas exigem atendimento à altura: sigilo total e ambiente reservado, do início ao fim.' ),
-            array( 'icone' => 'gem',   'titulo' => 'Alto padrão',        'texto' => 'Atendimento 100% particular, protocolos individualizados e uma experiência à altura de quem exige o melhor.' ),
+            array( 'icone' => 'gem',   'titulo' => 'Alto padrão',        'texto' => 'Protocolos individualizados e uma experiência à altura de quem exige o melhor.' ),
         ),
         // Números
         'home_stats' => array(
             array( 'numero' => '2',        'legenda' => 'especialistas titulados (RQE)' ),
             array( 'numero' => 'Robótica', 'legenda' => 'cirurgia de referência' ),
-            array( 'numero' => '100%',     'legenda' => 'atendimento particular' ),
             array( 'numero' => 'Sigilo',   'legenda' => 'discrição em cada etapa' ),
         ),
         // Por que a Uro Centro
@@ -171,13 +169,12 @@ function uro_setup_pages() {
             array( 'texto' => 'Formação em Cirurgia Robótica — medicina de precisão' ),
             array( 'texto' => 'Residência médica completa em hospital escola' ),
             array( 'texto' => 'Atuação em toda a linha de cuidado: da robótica à saúde íntima' ),
-            array( 'texto' => 'Atendimento 100% particular, com tempo real de consulta' ),
+            array( 'texto' => 'Tempo real de consulta, sem correria' ),
             array( 'texto' => 'Conduta baseada em evidência e atualização constante' ),
         ),
         'sec_stats'      => array(
             array( 'numero' => '2',    'legenda' => 'Especialistas titulados' ),
             array( 'numero' => '2015', 'legenda' => 'Início da Uro Centro em Jaraguá do Sul' ),
-            array( 'numero' => '100%', 'legenda' => 'Atendimento particular' ),
         ),
         'pilares_eyebrow' => 'Paridade na prática',
         'pilares_titulo'  => 'Por que não existe “escolher o melhor”',
@@ -195,10 +192,10 @@ function uro_setup_pages() {
             array( 'pergunta' => 'O que significam CRM e RQE?',
                    'resposta' => 'O CRM é o registro que autoriza o exercício da medicina. O RQE é o Registro de Qualificação de Especialista: comprova formação reconhecida na especialidade. Ambos os nossos médicos têm RQE em Urologia — e você pode conferir os números no Conselho.' ),
             array( 'pergunta' => 'Vocês atendem por convênio?',
-                   'resposta' => 'O atendimento é 100% particular. Isso nos permite manter tempo real de consulta, protocolos individualizados e a discrição que o assunto exige.' ),
+                   'resposta' => 'Atendemos por convênio e também de forma particular. Confirme a cobertura do seu plano no agendamento — apresentamos as condições com clareza antes da consulta.' ),
         ),
         'cta_titulo' => 'Fale com um especialista.',
-        'cta_texto'  => 'Atendimento reservado, sem julgamento, 100% particular.',
+        'cta_texto'  => 'Atendimento reservado, sem julgamento.',
     ), 0, 'page-especialistas.php' );
 
     $ids['lucas'] = uro_upsert_page( 'dr-lucas-galdino', 'Dr. Lucas Galdino', array(
@@ -275,7 +272,7 @@ function uro_setup_pages() {
             array( 'icone' => 'award',      'titulo' => 'Autoridade médica', 'texto' => 'Especialização real, cirurgia robótica, RQE e atualização constante. A medicina vem antes de tudo — inclusive do marketing.' ),
             array( 'icone' => 'message-square', 'titulo' => 'Verdade radical', 'texto' => 'Falamos o que funciona e o que não funciona, com riscos e alternativas na mesa. A verdade que o mercado esconde é o que gera confiança.' ),
             array( 'icone' => 'eye-off',    'titulo' => 'Discrição absoluta', 'texto' => 'Questões íntimas exigem atendimento à altura: sigilo total e ambiente reservado, do primeiro contato ao acompanhamento.' ),
-            array( 'icone' => 'gem',        'titulo' => 'Alto padrão', 'texto' => 'Atendimento 100% particular, protocolos individualizados e uma experiência à altura de quem exige o melhor.' ),
+            array( 'icone' => 'gem',        'titulo' => 'Alto padrão', 'texto' => 'Protocolos individualizados e uma experiência à altura de quem exige o melhor.' ),
         ),
         'contraste_titulo' => 'A diferença aparece quando algo sai do previsto',
         'sec_contraste'  => array(
@@ -298,7 +295,6 @@ function uro_setup_pages() {
             array( 'numero' => '2015', 'legenda' => 'Atendendo em Jaraguá do Sul' ),
             array( 'numero' => '2',    'legenda' => 'Urologistas titulados com RQE' ),
             array( 'numero' => '18',   'legenda' => 'Procedimentos e tratamentos' ),
-            array( 'numero' => '100%', 'legenda' => 'Atendimento particular' ),
         ),
         'faq_titulo'     => 'O que costumam nos perguntar antes de marcar',
         'sec_faq'        => array(
@@ -379,7 +375,7 @@ function uro_setup_pages() {
         'faq_titulo'    => 'Antes de agendar',
         'sec_faq'       => array(
             array( 'pergunta' => 'O atendimento é por convênio?',
-                   'resposta' => 'Não. O atendimento é 100% particular, o que nos permite manter tempo real de consulta, protocolos individualizados e a discrição que o assunto exige. As condições são apresentadas com clareza na avaliação.' ),
+                   'resposta' => 'Atendemos por convênio e também de forma particular. Confirme a cobertura do seu plano no agendamento — apresentamos as condições com clareza antes da consulta.' ),
             array( 'pergunta' => 'Em quanto tempo recebo retorno?',
                    'resposta' => 'Normalmente no mesmo dia útil. Solicitações enviadas à noite ou no fim de semana são respondidas no primeiro dia útil seguinte.' ),
             array( 'pergunta' => 'Preciso contar meu caso no formulário?',
@@ -488,7 +484,7 @@ function uro_setup_servicos() {
         ) );
         update_post_meta( $id, 'uro_svc_faq', array(
             array( 'pergunta' => 'Como é a avaliação?', 'resposta' => 'Uma consulta reservada, sem julgamento, em que explicamos as opções com a verdade na mesa.' ),
-            array( 'pergunta' => 'O atendimento é particular?', 'resposta' => 'Sim. O atendimento é 100% particular, com protocolos individualizados.' ),
+            array( 'pergunta' => 'Atendem por convênio?', 'resposta' => 'Atendemos por convênio e também de forma particular. Confirme a cobertura do seu plano no agendamento — apresentamos as condições com clareza antes da consulta.' ),
         ) );
     }
 }

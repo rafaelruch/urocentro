@@ -56,9 +56,19 @@ if ( empty( $slides ) ) {
       <a class="uro-btn uro-btn--ghost" href="#tratamentos">Ver tratamentos</a>
     </div>
     <div class="uro-hero__trust uro-reveal" data-d="3">
-      <div><b><?php echo esc_html( uro_field( 'hero_t1_n', 'Robótica' ) ); ?></b><span><?php echo esc_html( uro_field( 'hero_t1_l', 'cirurgia de referência' ) ); ?></span></div>
-      <div><b><?php echo esc_html( uro_field( 'hero_t2_n', '2' ) ); ?></b><span><?php echo esc_html( uro_field( 'hero_t2_l', 'especialistas titulados' ) ); ?></span></div>
-      <div><b><?php echo esc_html( uro_field( 'hero_t3_n', '100%' ) ); ?></b><span><?php echo esc_html( uro_field( 'hero_t3_l', 'atendimento particular' ) ); ?></span></div>
+        <?php
+        // Selo sem número e sem legenda simplesmente não aparece.
+        $uro_selos = array(
+          array( uro_field( 'hero_t1_n', 'Robótica' ), uro_field( 'hero_t1_l', 'cirurgia de referência' ) ),
+          array( uro_field( 'hero_t2_n', '2' ),        uro_field( 'hero_t2_l', 'especialistas titulados' ) ),
+          array( uro_field( 'hero_t3_n', '' ),         uro_field( 'hero_t3_l', '' ) ),
+        );
+        foreach ( $uro_selos as $uro_selo ) :
+          if ( '' === trim( (string) $uro_selo[0] ) && '' === trim( (string) $uro_selo[1] ) ) { continue; }
+        ?>
+          <div><b><?php echo esc_html( $uro_selo[0] ); ?></b><span><?php echo esc_html( $uro_selo[1] ); ?></span></div>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>

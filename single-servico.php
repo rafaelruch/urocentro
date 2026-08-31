@@ -43,7 +43,7 @@ while ( have_posts() ) : the_post();
       <a href="#especialistas">Quem conduz</a>
       <?php if ( $faq ) : ?><a href="#faq">Dúvidas</a><?php endif; ?>
       <div class="uro-secnav__cta">
-        <p>Avaliação reservada, 100% particular.</p>
+        <p>Avaliação reservada e individualizada.</p>
         <a class="uro-btn" href="<?php echo esc_url( $contato_url ); ?>">Agendar avaliação</a>
       </div>
     </aside>

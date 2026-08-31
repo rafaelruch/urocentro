@@ -54,7 +54,7 @@ while ( have_posts() ) : the_post();
       <?php if ( $pes_x ) : ?><a href="#pessoal">Fora do consultório</a><?php endif; ?>
       <a href="#agendar">Agendar</a>
       <div class="uro-secnav__cta">
-        <p>Avaliação reservada, 100% particular.</p>
+        <p>Avaliação reservada e individualizada.</p>
         <a class="uro-btn" href="<?php echo esc_url( $contato ); ?>">Agendar avaliação</a>
       </div>
     </aside>

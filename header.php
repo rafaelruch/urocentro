@@ -26,7 +26,7 @@ $menu_svc  = get_posts( array( 'post_type' => 'servico', 'posts_per_page' => 8, 
       <span><?php echo esc_html( uro_opt( 'topbar_dtm', 'DT-M: Raphael Lahr V Sampaio | CRM-SC 15336' ) ); ?></span>
       <span class="uro-topbar__items">
         <a href="<?php echo esc_url( uro_opt( 'topbar_instagram', 'https://instagram.com/' ) ); ?>" rel="noopener" target="_blank">Instagram</a>
-        <a href="<?php echo esc_url( $u_contato ); ?>"><?php echo esc_html( uro_opt( 'topbar_nota', 'Atendimento 100% particular' ) ); ?></a>
+        <a href="<?php echo esc_url( $u_contato ); ?>"><?php echo esc_html( uro_opt( 'topbar_nota', 'Agende sua avaliação' ) ); ?></a>
       </span>
     </div>
   </div>

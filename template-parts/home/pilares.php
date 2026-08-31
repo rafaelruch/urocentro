@@ -3,7 +3,7 @@
 $pilares = uro_rows( 'home_pilares', array(
   array( 'icone' => 'award', 'titulo' => 'Autoridade médica',   'texto' => 'Especialização real, cirurgia robótica, RQE e atualização constante. A medicina vem antes de tudo.' ),
   array( 'icone' => 'lock',  'titulo' => 'Discrição absoluta',  'texto' => 'Questões íntimas exigem atendimento à altura: sigilo total e ambiente reservado, do início ao fim.' ),
-  array( 'icone' => 'gem',   'titulo' => 'Alto padrão',         'texto' => 'Atendimento 100% particular, protocolos individualizados e uma experiência à altura de quem exige o melhor.' ),
+  array( 'icone' => 'gem',   'titulo' => 'Alto padrão',         'texto' => 'Protocolos individualizados e uma experiência à altura de quem exige o melhor.' ),
 ) );
 ?>
 <section class="uro-pillars uro-section">

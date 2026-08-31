@@ -63,7 +63,7 @@ add_action( 'acf/init', function () {
             array( 'key' => 'field_uro_opt_tab_topbar', 'label' => 'Barra de topo', 'type' => 'tab' ),
             array( 'key' => 'field_uro_opt_topbar_dtm', 'name' => 'uro_opt_topbar_dtm', 'label' => 'Diretor Técnico Médico (DT-M)', 'type' => 'text', 'instructions' => 'Texto no canto esquerdo da barra de topo.' ),
             array( 'key' => 'field_uro_opt_topbar_instagram', 'name' => 'uro_opt_topbar_instagram', 'label' => 'Link do Instagram', 'type' => 'url' ),
-            array( 'key' => 'field_uro_opt_topbar_nota', 'name' => 'uro_opt_topbar_nota', 'label' => 'Nota à direita', 'type' => 'text', 'instructions' => 'Ex.: "Atendimento 100% particular".' ),
+            array( 'key' => 'field_uro_opt_topbar_nota', 'name' => 'uro_opt_topbar_nota', 'label' => 'Nota à direita', 'type' => 'text', 'instructions' => 'Ex.: "Agende sua avaliação".' ),
 
             // ---- Página de Tratamentos (listagem) ----
             array( 'key' => 'field_uro_opt_tab_trat', 'label' => 'Página de Tratamentos', 'type' => 'tab' ),
@@ -107,7 +107,7 @@ function uro_seed_options() {
     $defaults = array(
         'topbar_dtm'       => 'DT-M: Raphael Lahr V Sampaio | CRM-SC 15336',
         'topbar_instagram' => 'https://instagram.com/',
-        'topbar_nota'      => 'Atendimento 100% particular',
+        'topbar_nota'      => 'Agende sua avaliação',
         'trat_eyebrow'     => 'Tratamentos',
         'trat_titulo'      => 'O que conduzimos <span>com excelência.</span>',
         'trat_sub'         => 'Da cirurgia robótica à saúde íntima — cada tratamento conduzido por urologista titulado, com discrição absoluta.',
