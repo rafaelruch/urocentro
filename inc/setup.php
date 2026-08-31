@@ -90,12 +90,12 @@ function uro_setup_pages() {
         // Tratamentos em destaque
         'tr_titulo'        => 'O que conduzimos com excelência',
         'home_tratamentos' => array(
-            array( 'titulo' => 'Cirurgia Robótica',        'texto' => 'Próstata, rim e bexiga com precisão.' ),
-            array( 'titulo' => 'Vasectomia & Postectomia', 'texto' => 'Seguras, rápidas e reservadas.' ),
-            array( 'titulo' => 'Estética Íntima',          'texto' => 'Conduzida por urologista.' ),
-            array( 'titulo' => 'HoLEP',                    'texto' => 'Próstata aumentada, sem corte.' ),
-            array( 'titulo' => 'Cálculo Renal',            'texto' => 'Tratamento minimamente invasivo.' ),
-            array( 'titulo' => 'Incontinência Urinária',   'texto' => 'Liberdade e qualidade de vida.' ),
+            array( 'titulo' => 'Cirurgia Robótica',        'texto' => 'Próstata, rim e bexiga com precisão.', 'slug' => 'cirurgia-robotica' ),
+            array( 'titulo' => 'Vasectomia & Postectomia', 'texto' => 'Seguras, rápidas e reservadas.', 'slug' => 'vasectomia' ),
+            array( 'titulo' => 'Estética Íntima',          'texto' => 'Conduzida por urologista.', 'slug' => 'harmonizacao-peniana' ),
+            array( 'titulo' => 'HoLEP',                    'texto' => 'Próstata aumentada, sem corte.', 'slug' => 'holep' ),
+            array( 'titulo' => 'Cálculo Renal',            'texto' => 'Tratamento minimamente invasivo.', 'slug' => 'calculo-renal' ),
+            array( 'titulo' => 'Incontinência Urinária',   'texto' => 'Liberdade e qualidade de vida.', 'slug' => 'incontinencia-urinaria' ),
         ),
         // Pilares
         'home_pilares' => array(

@@ -24,32 +24,6 @@ $hero = uro_opt_img( 'trat_hero', array(
   </div>
 </section>
 
-<main id="main" class="site-main">
-  <section class="uro-section uro-svcgrid">
-    <div class="uro-container">
-      <?php
-      $areas = get_terms( array( 'taxonomy' => 'area_servico', 'hide_empty' => true ) );
-      if ( $areas && ! is_wp_error( $areas ) ) : ?>
-        <div class="uro-svcfilter uro-reveal">
-          <a class="uro-chip is-active" href="<?php echo esc_url( get_post_type_archive_link( 'servico' ) ); ?>">Todos</a>
-          <?php foreach ( $areas as $a ) : ?>
-            <a class="uro-chip" href="<?php echo esc_url( get_term_link( $a ) ); ?>"><?php echo esc_html( $a->name ); ?></a>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
+<?php get_template_part( 'template-parts/servicos-lista' ); ?>
 
-      <div class="uro-svcgrid__grid">
-        <?php $i = 0; while ( have_posts() ) : the_post(); $i++; ?>
-          <a class="uro-svccard uro-reveal" data-d="<?php echo (int) min( $i % 3 + 1, 3 ); ?>" href="<?php the_permalink(); ?>">
-            <span class="uro-svccard__tag"><?php echo esc_html( uro_field( 'svc_tag', 'Tratamento' ) ); ?></span>
-            <h2 class="uro-svccard__name"><?php the_title(); ?></h2>
-            <p class="uro-svccard__desc"><?php echo esc_html( uro_field( 'svc_resumo', get_the_excerpt() ) ); ?></p>
-            <span class="uro-svccard__link">Saber mais →</span>
-          </a>
-        <?php endwhile; ?>
-      </div>
-      <div class="uro-pagination"><?php the_posts_pagination( array( 'mid_size' => 1 ) ); ?></div>
-    </div>
-  </section>
-</main>
 <?php get_footer();

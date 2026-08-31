@@ -244,6 +244,7 @@ uro_register_box( array(
             'fields' => array(
                 array( 'key' => 'titulo', 'label' => 'Nome', 'type' => 'text' ),
                 array( 'key' => 'texto',  'label' => 'Descrição curta', 'type' => 'text' ),
+                array( 'key' => 'slug',   'label' => 'Tratamento de destino (slug)', 'type' => 'text', 'desc' => 'Ex.: holep, calculo-renal. Se vazio, tenta casar pelo nome; se não achar, leva para a listagem.' ),
             ),
         ),
     ),
