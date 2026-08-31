@@ -1,0 +1,10 @@
+.uro-admin .uro-f{margin:0 0 18px;}
+.uro-admin .uro-f__label{display:block;font-weight:600;margin-bottom:5px;}
+.uro-admin .uro-f__desc{margin-top:4px;}
+.uro-img__prev{margin-bottom:8px;}
+.uro-img__prev img{max-width:200px;height:auto;border:1px solid #dcdcde;border-radius:6px;display:block;}
+.uro-rep__rows{display:grid;gap:12px;margin-bottom:12px;}
+.uro-rep__row{border:1px solid #dcdcde;border-radius:8px;padding:14px;background:#fff;}
+.uro-rep__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid #f0f0f1;}
+.uro-rep__title{font-weight:700;color:#0E3553;}
