@@ -57,6 +57,8 @@
           if (code === 'espere') { msg = 'Recebemos seu envio há pouco. Aguarde alguns instantes.'; }
           else if (code === 'consent') { msg = 'É necessário aceitar a política de privacidade.'; }
           else if (code === 'captcha') { msg = 'Falha na verificação de segurança. Recarregue a página e tente novamente.'; }
+          else if (code === 'telefone') { msg = 'Informe um telefone brasileiro válido, com DDD.'; }
+          else if (code === 'link' || code === 'nome') { msg = 'Não foi possível enviar. Evite links na mensagem e confira o nome.'; }
           showErr(msg);
           if (btn) { btn.disabled = false; btn.textContent = btnTxt; }
         }

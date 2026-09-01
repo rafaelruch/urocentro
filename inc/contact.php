@@ -29,6 +29,12 @@ function uro_contact_handle() {
     $msg     = sanitize_textarea_field( wp_unslash( $_POST['mensagem'] ?? '' ) );
     if ( '' === $nome || '' === $tel ) { wp_send_json_error( array( 'msg' => 'campos' ), 400 ); }
 
+    // Filtro anti-spam (link/BBCode, nome estranho, telefone fora do padrão BR).
+    if ( function_exists( 'uro_lead_suspeito' ) ) {
+        $motivo = uro_lead_suspeito( array( 'nome' => $nome, 'whatsapp' => $tel, 'assunto' => $assunto, 'mensagem' => $msg ) );
+        if ( $motivo ) { wp_send_json_error( array( 'msg' => $motivo ), 400 ); }
+    }
+
     $ip  = sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' );
     $key = 'uro_ct_' . md5( $ip );
     if ( get_transient( $key ) ) { wp_send_json_error( array( 'msg' => 'espere' ), 429 ); }

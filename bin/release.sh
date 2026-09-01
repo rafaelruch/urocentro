@@ -12,7 +12,7 @@ sed -i '' "s/^Version: .*/Version: $VER/" style.css
 # add -A: garante que a tag do release contenha TODOS os arquivos alterados,
 # não só o style.css (esse é o erro clássico — release sem as mudanças).
 git add -A
-git commit -m "release: v$VER — $NOTES"
+git commit -m "release: v$VER — $NOTES" -m "Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 git push origin main
 git tag "v$VER"
 git push origin "v$VER"

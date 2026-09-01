@@ -170,3 +170,61 @@ add_action( 'wp_enqueue_scripts', function () {
 /* ------------------------------------------- Extra: sem editor de arquivos */
 // Impede que um invasor com acesso ao painel edite tema/plugin pelo navegador.
 if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) { define( 'DISALLOW_FILE_EDIT', true ); }
+
+/* ------------------------------------------ 6) Filtro anti-spam dos leads */
+/**
+ * Regras que valem para QUALQUER formulário do site. Retorna o motivo da
+ * recusa, ou false quando o envio parece legítimo.
+ *
+ * São regras de alta precisão: um paciente agendando urologia não manda link,
+ * BBCode nem telefone fora do padrão brasileiro.
+ */
+function uro_lead_suspeito( array $d ) {
+    $texto = trim( implode( ' ', array_filter( array(
+        $d['nome'] ?? '', $d['assunto'] ?? '', $d['area'] ?? '', $d['mensagem'] ?? '',
+    ) ) ) );
+
+    // Link, BBCode ou HTML — assinatura clássica de bot de fórum.
+    if ( preg_match( '#\[/?url|\[/?link|https?://|www\.|<\s*a\s|\[/?b\]#i', $texto ) ) {
+        return 'link';
+    }
+    // Nome com dígitos ou tamanho absurdo.
+    $nome = trim( (string) ( $d['nome'] ?? '' ) );
+    if ( mb_strlen( $nome ) > 80 || preg_match( '/\d{4,}/', $nome ) ) { return 'nome'; }
+
+    // Telefone brasileiro: 10 (fixo) ou 11 (celular) dígitos, DDD válido,
+    // e celular sempre com 9 depois do DDD.
+    $tel = preg_replace( '/\D/', '', (string) ( $d['whatsapp'] ?? ( $d['telefone'] ?? '' ) ) );
+    $len = strlen( $tel );
+    if ( $len < 10 || $len > 11 ) { return 'telefone'; }
+    $ddd = (int) substr( $tel, 0, 2 );
+    if ( $ddd < 11 || $ddd > 99 ) { return 'telefone'; }
+    if ( 11 === $len && '9' !== $tel[2] ) { return 'telefone'; }
+    // Sequência repetida (1111111111) é bot.
+    if ( preg_match( '/^(\d)\1+$/', $tel ) ) { return 'telefone'; }
+
+    return false;
+}
+
+/**
+ * O formulário de contato tem um fallback sem JS que vai para admin-post.php
+ * (tratado pelo plugin de Leads, que não conhece o captcha). Sem isso, um bot
+ * posta direto lá e contorna toda a proteção. Rodamos ANTES do plugin.
+ */
+add_action( 'admin_post_nopriv_uro_lead', 'uro_barra_lead_spam', 1 );
+add_action( 'admin_post_uro_lead', 'uro_barra_lead_spam', 1 );
+function uro_barra_lead_spam() {
+    $dados = array(
+        'nome'     => wp_unslash( $_POST['nome'] ?? '' ),
+        'whatsapp' => wp_unslash( $_POST['whatsapp'] ?? '' ),
+        'assunto'  => wp_unslash( $_POST['assunto'] ?? '' ),
+        'mensagem' => wp_unslash( $_POST['mensagem'] ?? '' ),
+    );
+    $motivo = uro_lead_suspeito( $dados );
+    $captcha_ok = function_exists( 'uro_turnstile_ok' ) ? uro_turnstile_ok() : true;
+    if ( $motivo || ! $captcha_ok ) {
+        // Devolve como erro genérico, sem dizer ao bot qual regra pegou.
+        wp_safe_redirect( add_query_arg( 'lead', 'erro', wp_get_referer() ?: home_url( '/' ) ) );
+        exit;
+    }
+}

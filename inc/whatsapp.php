@@ -114,6 +114,12 @@ function uro_wa_handle_lead() {
     $area = sanitize_text_field( wp_unslash( $_POST['area'] ?? '' ) );
     if ( '' === $nome || '' === $tel || '' === $area ) { wp_send_json_error( array( 'msg' => 'campos' ), 400 ); }
 
+    // Filtro anti-spam (link/BBCode, nome estranho, telefone fora do padrão BR).
+    if ( function_exists( 'uro_lead_suspeito' ) ) {
+        $motivo = uro_lead_suspeito( array( 'nome' => $nome, 'telefone' => $tel, 'area' => $area ) );
+        if ( $motivo ) { wp_send_json_error( array( 'msg' => $motivo ), 400 ); }
+    }
+
     // Rate limit por IP (1 a cada 20s).
     $ip  = sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' );
     $key = 'uro_wa_' . md5( $ip );
